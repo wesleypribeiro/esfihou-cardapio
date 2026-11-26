@@ -1,0 +1,43 @@
+name: FoodControl V2
+
+on:
+  pull_request:
+  push:
+    branches:
+      - codex/foodcontrol-v2
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:foodcontrol
+      - run: npm run typecheck
+      - run: npm run test:foodcontrol
+      - run: npm run test:foodcontrol:integration
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  database:
+    name: Isolated database checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Rebuild a disposable local database from migrations
+        run: supabase db start
+      - name: Run FoodControl database tests
+        run: supabase test db

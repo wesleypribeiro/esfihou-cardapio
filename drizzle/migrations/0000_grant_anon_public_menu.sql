@@ -1,0 +1,1 @@
+GRANT SELECT ON public.company, public.menu_category, public.menu_item, public.menu_item_extra, public.menu_item_option_group, public.menu_option_group, public.menu_option_value, public.promotion_campaign, public.delivery_zone TO anon;

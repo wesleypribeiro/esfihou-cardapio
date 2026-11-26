@@ -1,0 +1,2 @@
+- [x] Testar jornada completa (onboarding + pedido público)
+- [x] Reconstruir 11 arquivos de schema a partir do backend

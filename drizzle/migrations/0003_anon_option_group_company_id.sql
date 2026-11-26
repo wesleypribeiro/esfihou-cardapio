@@ -1,0 +1,1 @@
+GRANT SELECT (company_id) ON public.menu_option_group TO anon;

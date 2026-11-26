@@ -1,0 +1,2 @@
+REVOKE SELECT ON public.company FROM anon;
+GRANT SELECT (id,name,slug,cor_primaria,cor_secundaria,cor_destaque,descricao_curta,delivery_fee,min_order,status,logo_url,endereco,business_hours,timezone,menu_banner_text,menu_banner_url,satisfaction_enabled,payment_methods,service_modes,operation_settings,whatsapp,telefone) ON public.company TO anon;
