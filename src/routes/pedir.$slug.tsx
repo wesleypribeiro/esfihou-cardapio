@@ -2043,6 +2043,13 @@ function horarioTexto(horas: Record<string, unknown> | null) {
     (d) => typeof horas[d] === "string" && /^\d{2}:\d{2}-\d{2}:\d{2}$/.test(String(horas[d])),
   );
   if (abertos.length === 0) return "";
+  // Um dia de folga só e o mesmo horário nos outros: "Todo dia menos quarta, 18h30 às 23h"
+  const faixas = [...new Set(abertos.map((d) => String(horas[d])))];
+  if (abertos.length === 6 && faixas.length === 1) {
+    const folga = DIAS.find((d) => !abertos.includes(d))!;
+    const [a, b] = faixas[0].split("-");
+    return `Todo dia menos ${NOME_DIA[folga].toLowerCase()}, ${hora(a)} às ${hora(b)}`;
+  }
   const grupos: { dias: string[]; faixa: string }[] = [];
   abertos.forEach((d) => {
     const faixa = String(horas[d]);
@@ -2061,7 +2068,9 @@ function horarioTexto(horas: Record<string, unknown> | null) {
       const dias =
         g.dias.length === 1
           ? NOME_DIA[g.dias[0]]
-          : `${NOME_DIA[g.dias[0]]} a ${NOME_DIA[g.dias[g.dias.length - 1]].toLowerCase()}`;
+          : g.dias.length === 2
+            ? `${NOME_DIA[g.dias[0]]} e ${NOME_DIA[g.dias[1]].toLowerCase()}`
+            : `${NOME_DIA[g.dias[0]]} a ${NOME_DIA[g.dias[g.dias.length - 1]].toLowerCase()}`;
       return `${dias}, ${hora(a)} às ${hora(b)}`;
     })
     .join(" · ");
