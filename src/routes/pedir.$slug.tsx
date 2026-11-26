@@ -287,7 +287,7 @@ function OrderPage() {
       return (data ?? []) as Cat[];
     },
   });
-  const { data: rawItems = [] } = useQuery({
+  const { data: rawItems = [], isPending: itensCarregando } = useQuery({
     queryKey: ["pub_items", company?.id],
     enabled: !!company?.id,
     queryFn: async () => {
@@ -959,7 +959,7 @@ function OrderPage() {
       return (
         <li
           key={it.id}
-          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 border-b border-dashed border-[#6B5847]/30 py-3 last:border-b-0"
+          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 sm:gap-x-3.5 gap-y-1 border-b border-dashed border-[#6B5847]/30 py-3 last:border-b-0"
         >
           {it.image_url ? (
             <img
@@ -969,7 +969,7 @@ function OrderPage() {
               decoding="async"
               width={72}
               height={72}
-              className="h-[72px] w-[72px] rounded-[14px] object-cover"
+              className="h-14 w-14 rounded-xl object-cover sm:h-[72px] sm:w-[72px] sm:rounded-[14px]"
             />
           ) : (
             <span aria-hidden="true" className="w-0" />
@@ -1157,7 +1157,9 @@ function OrderPage() {
         {visibleItems.length === 0 && (
           <p className="mt-8 rounded-xl bg-[#F6E7CF] p-5">
             {items.length === 0
-              ? "Cardápio em breve."
+              ? itensCarregando
+                ? "Carregando o cardápio…"
+                : "Cardápio em breve."
               : `Nada com "${search}" no cardápio. Confira a grafia ou toque numa seção acima.`}
           </p>
         )}
